@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AgriSage - Tomato Disease Detection{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom styles for a professional feel */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Replaced Tailwind @apply with equivalent plain CSS for browser compatibility */
+            background-color: #f3f4f6; /* Tailwind bg-gray-100 */
+            color: #1f2937; /* Tailwind text-gray-800 */
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .predict-btn {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+        }
+        .predict-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="min-h-screen flex flex-col">
+        <nav class="bg-white card-shadow z-50 sticky top-0">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                <a href="{{ url_for('home') }}" class="flex items-center space-x-2">
+                    <i class="fas fa-leaf text-2xl text-green-600"></i>
+                    <span class="text-2xl font-bold text-gray-900">Agri<span class="text-green-600">Sage</span></span>
+                </a>
+                <div class="hidden md:flex space-x-6">
+                    <a href="{{ url_for('home') }}" class="text-gray-600 hover:text-green-600 font-medium transition-colors duration-200">Home</a>
+                    <a href="{{ url_for('about') }}" class="text-gray-600 hover:text-green-600 font-medium transition-colors duration-200">About</a>
+                    <a href="{{ url_for('disease_info') }}" class="text-gray-600 hover:text-green-600 font-medium transition-colors duration-200">Diseases</a>
+                    <a href="{{ url_for('predict_page') }}" class="text-gray-600 hover:text-green-600 font-medium transition-colors duration-200">Predict</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-green-600 focus:outline-none focus:text-green-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg py-2">
+                <a href="{{ url_for('home') }}" class="block px-4 py-2 text-gray-800 hover:bg-green-100">Home</a>
+                <a href="{{ url_for('about') }}" class="block px-4 py-2 text-gray-800 hover:bg-green-100">About</a>
+                <a href="{{ url_for('disease_info') }}" class="block px-4 py-2 text-gray-800 hover:bg-green-100">Diseases</a>
+                <a href="{{ url_for('predict_page') }}" class="block px-4 py-2 text-gray-800 hover:bg-green-100">Predict</a>
+            </div>
+        </nav>
+
+        <main class="flex-grow flex flex-col">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="bg-gray-800 text-white py-6 mt-12">
+            <div class="container mx-auto text-center px-4">
+                <p>&copy; 2025 AgriSage. All rights reserved.</p>
+                <p class="mt-2 text-sm text-gray-400">Helping farmers cultivate healthier crops</p>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

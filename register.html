@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - AgriSage{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded-2xl card-shadow">
+    <h2 class="text-2xl font-bold mb-4">Create an account</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="mb-3 px-4 py-2 rounded {{ 'bg-green-100 text-green-800' if category=='success' else ('bg-red-100 text-red-800' if category=='danger' else 'bg-yellow-100 text-yellow-800') }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+  <form method="post">
+    <label class="block mb-2 font-medium">Full name</label>
+    <input type="text" name="name" class="w-full border rounded p-2 mb-4" placeholder="Your full name">
+
+    <label class="block mb-2 font-medium">Email</label>
+    <input type="email" name="email" class="w-full border rounded p-2 mb-4" placeholder="you@example.com">
+
+    <label class="block mb-2 font-medium">Username</label>
+    <input type="text" name="username" class="w-full border rounded p-2 mb-4" required>
+
+    <label class="block mb-2 font-medium">Password</label>
+    <input type="password" name="password" class="w-full border rounded p-2 mb-4" required>
+
+    <button type="submit" 
+                class="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-3 rounded-full shadow-lg transition-transform duration-300 transform hover:scale-105 hover:-translate-y-1">
+
+Register</button>
+  </form>
+
+    <p class="mt-4 text-sm">Already have an account? <a href="{{ url_for('login') }}" class="text-green-600 font-semibold">Login</a></p>
+</div>
+{% endblock %}

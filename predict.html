@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}Predict - AgriSage{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-3xl p-8 md:p-12 lg:p-16 card-shadow">
+    <div class="text-center mb-10">
+        <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-2 leading-tight">
+            Predict <span class="text-green-600">Tomato Disease</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-600">
+            Upload a photo of a tomato leaf to get an instant prediction using our AI model.
+        </p>
+    </div>
+
+    <form id="upload-form" action="{{ url_for('predict_page') }}" method="post" enctype="multipart/form-data">
+        <div id="upload-area"
+             class="border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center cursor-pointer transition-colors duration-200 hover:border-green-600 hover:bg-green-50"
+             onclick="document.getElementById('file-input').click();">
+            <input type="file" id="file-input" name="file" hidden onchange="previewImage(event)">
+            <i class="fas fa-cloud-upload-alt text-5xl text-gray-400 mb-4"></i>
+            <p class="font-semibold text-lg text-gray-800">Click to upload an image</p>
+            <p class="text-sm text-gray-500 mt-1">Accepted formats: .jpg, .jpeg, .png</p>
+        </div>
+
+        <div id="preview-container"
+             class="mt-8 bg-gray-50 rounded-2xl p-6 text-center border border-gray-200"
+             style="display: none;">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-bold text-gray-800">
+                    <i class="fas fa-image text-gray-500 mr-2"></i>Selected Image
+                </h2>
+                <button type="button"
+                        class="text-sm font-semibold text-green-600 hover:text-green-800"
+                        onclick="document.getElementById('file-input').click();">
+                    <i class="fas fa-exchange-alt mr-1"></i>Change Image
+                </button>
+            </div>
+            <img id="image-preview" src="#" alt="Image Preview"
+                 class="max-w-full max-h-72 object-contain mx-auto rounded-xl shadow-md mb-6">
+            <button type="submit"
+                    class="w-full predict-btn bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-xl transition-transform duration-200"
+                    id="predict-btn">
+                <i class="fas fa-search me-2"></i>Predict Disease
+            </button>
+        </div>
+    </form>
+
+    <div id="loading-spinner" class="mt-8 text-center" style="display: none;">
+        <div class="animate-spin inline-block w-12 h-12 border-4 border-t-4 border-green-500 border-opacity-20 rounded-full"></div>
+        <p class="text-gray-600 mt-4">Analyzing image... Please wait.</p>
+    </div>
+
+    {% if result %}
+    <div class="mt-8 bg-green-50 rounded-2xl p-6 card-shadow border border-green-200">
+        <div class="flex items-center space-x-4 mb-4">
+            <i class="fas fa-check-circle text-2xl text-green-600"></i>
+            <h2 class="text-xl font-bold text-green-800">Prediction Result</h2>
+        </div>
+        <div class="mb-4">
+            <p class="text-lg font-semibold text-gray-700">Predicted Class:</p>
+            <p class="text-3xl font-bold text-gray-900 mt-1">{{ result['class'] }}</p>
+        </div>
+        <div>
+            <p class="text-lg font-semibold text-gray-700">Confidence Score:</p>
+            <p class="text-xl font-bold text-gray-900 mt-1">{{ result.confidence }}%</p>
+            <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                <div id="confidenceBar"
+                     class="bg-green-600 h-3 rounded-full transition-all duration-700 ease-out"
+                     style="width: 0%;">
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="mt-8 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl relative" role="alert">
+        <strong class="font-bold">Error:</strong>
+        <span class="block sm:inline">{{ error }}</span>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    function previewImage(event) {
+        const uploadArea = document.getElementById('upload-area');
+        const previewContainer = document.getElementById('preview-container');
+        const imagePreview = document.getElementById('image-preview');
+        const file = event.target.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imagePreview.src = e.target.result;
+                uploadArea.style.display = 'none';
+                previewContainer.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            uploadArea.style.display = 'block';
+            previewContainer.style.display = 'none';
+        }
+    }
+
+    document.getElementById('upload-form').addEventListener('submit', function() {
+        const predictBtn = document.getElementById('predict-btn');
+        const loadingSpinner = document.getElementById('loading-spinner');
+
+        // Disable button and show loading state
+        predictBtn.disabled = true;
+        predictBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Analyzing...';
+        loadingSpinner.style.display = 'block';
+    });
+</script>
+
+{% if result %}
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+    const confidenceBar = document.getElementById('confidenceBar');
+    const confidence = parseFloat("{{ result.confidence | default(0) }}");
+    if (confidenceBar && !isNaN(confidence)) {
+        confidenceBar.style.width = confidence.toFixed(0) + "%";
+    }
+});
+</script>
+{% endif %}
+
+{% endblock %}

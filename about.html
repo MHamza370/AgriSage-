@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}About - AgriSage{% endblock %}
+
+{% block content %}
+    <div class="bg-white rounded-3xl p-8 md:p-12 lg:p-16 card-shadow">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-2 leading-tight">About the <span class="text-green-600">AgriSage</span> Project</h1>
+            <p class="text-lg md:text-xl text-gray-600 font-medium">AI-based tomato leaf disease detection</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center mb-16">
+            <div class="md:order-2">
+                <div class="relative w-full h-64 md:h-80 lg:h-96">
+                    <img src="{{ url_for('static', filename='images/tomato_plant.jpg') }}" alt="Tomato plant field" class="absolute inset-0 w-full h-full object-cover rounded-3xl shadow-xl transition-transform duration-500 hover:scale-105">
+                </div>
+            </div>
+            <div class="md:order-1 space-y-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Project Overview</h2>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    The project, <strong>AgriSage</strong>, explores the use of deep learning through <strong>Convolutional Neural Network (CNN) models</strong> to detect diseases in tomato plant leaves via image classification. The primary goal is to build a high-accuracy model and a user-friendly website.
+                </p>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    This system will help farmers and researchers quickly identify tomato leaf diseases and enable timely action to reduce crop loss and improve agricultural productivity.
+                </p>
+            </div>
+        </div>
+
+        <div class="bg-gray-50 rounded-3xl p-8 md:p-12 border border-gray-200 mb-16">
+            <div class="text-center">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-8">Aims & Objectives</h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="p-8 bg-white rounded-2xl shadow-md border border-gray-100 transition-transform duration-300 hover:scale-[1.02]">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <i class="fas fa-bullseye text-3xl text-green-600"></i>
+                        <h3 class="text-2xl font-semibold text-gray-700">Aim</h3>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        To develop an AI-based system using CNNs for detecting tomato leaf diseases and deploy it through a user-friendly website.
+                    </p>
+                </div>
+                <div class="p-8 bg-white rounded-2xl shadow-md border border-gray-100 transition-transform duration-300 hover:scale-[1.02]">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <i class="fas fa-list-ol text-3xl text-green-600"></i>
+                        <h3 class="text-2xl font-semibold text-gray-700">Objectives</h3>
+                    </div>
+                    <ul class="list-none space-y-3 text-lg">
+                        <li class="flex items-start text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <span>Train a CNN model using an image dataset from Kaggle.</span>
+                        </li>
+                        <li class="flex items-start text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <span>Achieve high accuracy in disease classification.</span>
+                        </li>
+                        <li class="flex items-start text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <span>Create a simple web interface for practical use by farmers.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-16">
+            <div class="text-center">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-8">Methodology & Data</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-8 bg-white rounded-2xl shadow-md border border-gray-200 transition-transform duration-300 hover:scale-[1.02]">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <i class="fas fa-flask text-3xl text-green-600"></i>
+                        <h3 class="text-2xl font-semibold text-gray-700">Research Method</h3>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed text-lg mb-4">
+                        The project uses a publicly available and labeled tomato leaf disease image dataset from <strong>Kaggle</strong>. No primary data collection is involved.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        A CNN model is trained using the Kaggle dataset. The data will be preprocessed (resizing, normalization, augmentation), split into training and validation sets, and the model's performance will be evaluated using accuracy, precision, recall, and loss metrics.
+                    </p>
+                </div>
+                <div class="p-8 bg-white rounded-2xl shadow-md border border-gray-200 transition-transform duration-300 hover:scale-[1.02]">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <i class="fas fa-question-circle text-3xl text-green-600"></i>
+                        <h3 class="text-2xl font-semibold text-gray-700">Research Questions</h3>
+                    </div>
+                    <ul class="list-none space-y-3 text-lg">
+                        <li class="flex items-start text-gray-600">
+                            <i class="fas fa-leaf text-green-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <span>How accurately can a deep learning model detect and classify tomato leaf diseases using image datasets?</span>
+                        </li>
+                        <li class="flex items-start text-gray-600">
+                            <i class="fas fa-globe text-green-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <span>How can a web-based system be designed to provide an easy and accessible platform for real-time tomato plant disease detection?</span>
+                        </li>
+                        <li class="flex items-start text-gray-600">
+                            <i class="fas fa-tractor text-green-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <span>Can a web platform improve disease identification for small-scale agriculture?</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+ 
+    </div>
+{% endblock %}

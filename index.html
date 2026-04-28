@@ -1,0 +1,64 @@
+{% extends 'base-home.html' %}
+
+{% block title %}Home - AgriSage{% endblock %}
+
+{% block content %}
+    <div class="bg-gray-800 text-white p-8 md:p-16 lg:p-24 text-center overflow-hidden relative flex-grow flex items-center justify-center">
+        <div class="absolute inset-0 z-0 opacity-10">
+            <img src="{{ url_for('static', filename='images/tomato_leaf_bg.jpg') }}" alt="Background pattern of leaves" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tighter mb-4">
+                Empower Your Farm with <span class="text-green-400">Smart AI</span>
+            </h1>
+            <p class="text-lg sm:text-xl md:text-2xl text-gray-300 font-light max-w-2xl mx-auto mb-8">
+                Instantly detect tomato leaf diseases with AgriSage, your AI-powered partner for healthier crops and a better harvest.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="{{ url_for('predict_page') }}" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-transform duration-300 transform hover:scale-105 hover:-translate-y-1">
+                    <i class="fas fa-camera mr-2"></i>Predict Now
+                </a>
+                <a href="{{ url_for('about') }}" class="bg-white text-gray-800 font-semibold py-3 px-8 rounded-full shadow-lg transition-transform duration-300 transform hover:scale-105 hover:-translate-y-1">
+                    <i class="fas fa-info-circle mr-2"></i>Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-20 container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Why AgriSage?</h2>
+            <p class="text-lg text-gray-600">Key features that make our system a valuable tool for farmers and researchers.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl p-8 card-shadow text-center transform transition-transform duration-300 hover:scale-[1.03]">
+                <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-microchip text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">AI-Powered Detection</h3>
+                <p class="text-gray-600">
+                    Our system uses a highly accurate Convolutional Neural Network (CNN) model to identify various tomato leaf diseases quickly and reliably.
+                </p>
+            </div>
+            <div class="bg-white rounded-2xl p-8 card-shadow text-center transform transition-transform duration-300 hover:scale-[1.03]">
+                <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-mobile-alt text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Simple & Accessible</h3>
+                <p class="text-gray-600">
+                    The user-friendly web interface allows anyone to upload an image from their device and get an instant, easy-to-understand prediction result.
+                </p>
+            </div>
+            <div class="bg-white rounded-2xl p-8 card-shadow text-center transform transition-transform duration-300 hover:scale-[1.03]">
+                <div class="w-16 h-16 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-seedling text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Protect Your Harvest</h3>
+                <p class="text-gray-600">
+                    By enabling early disease identification, AgriSage helps farmers take proactive measures, significantly reducing crop loss and improving productivity.
+                </p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
